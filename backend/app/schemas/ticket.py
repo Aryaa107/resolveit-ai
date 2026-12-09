@@ -20,8 +20,28 @@ class TicketResponse(BaseModel):
     category: str
     priority: str
     status: str
+    description: Optional[str] = None
+    created_by: Optional[int] = None
+    creator_name: Optional[str] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+    assigned_to_id: Optional[int] = None
+    assigned_to_name: Optional[str] = None
+    assigned_at: Optional[datetime] = None
 
-    model_config = {"from_attributes": True}
+
+class TicketHistoryResponse(BaseModel):
+    id: int
+    event_type: str
+    old_value: Optional[str] = None
+    new_value: Optional[str] = None
+    note: Optional[str] = None
+    created_at: Optional[datetime] = None
+    user_name: Optional[str] = None
+
+
+class TicketDetailResponse(TicketResponse):
+    history: list[TicketHistoryResponse] = []
 
 
 class TicketUpdate(BaseModel):

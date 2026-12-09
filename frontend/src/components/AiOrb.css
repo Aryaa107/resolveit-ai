@@ -1,0 +1,26 @@
+.ai-orb {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-left: auto;
+  filter: drop-shadow(0 20px 30px rgba(90, 40, 65, 0.28));
+  animation: orbFloat 7s ease-in-out infinite;
+}
+
+.ai-orb-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes orbFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}

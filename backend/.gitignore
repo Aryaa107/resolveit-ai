@@ -1,5 +1,41 @@
+# Python
 .env
 venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Database
 *.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+*.backup
+
+# Uploads
+uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Alembic
+alembic/versions/*.pyc
+alembic/versions/__pycache__/

@@ -1,0 +1,36 @@
+.sparkline {
+  width: 96px;
+  height: 34px;
+  display: block;
+}
+
+.sparkline-empty {
+  width: 96px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--skeleton-a), var(--skeleton-b));
+}
+
+.line-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-axis-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  fill: var(--muted);
+}
+
+.donut-chart {
+  display: block;
+}
+
+.donut-empty {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 22px solid var(--card-border);
+  color: var(--muted);
+  font-size: 12px;
+}

@@ -1,0 +1,314 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap");
+
+/* ════════════════════════════════════════════════════════════════════
+   THEME TOKENS
+   Every colour in the application resolves through these variables.
+   `[data-theme="dark"]` (set on <html> by the ThemeProvider and the
+   pre-paint boot script) overrides the palette; components never need
+   to know which theme is active.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+  /* ── Brand palette ─────────────────────────────── */
+  --mauve: #A65D80;
+  --mauve-deep: #824568;
+  --blush: #DDA9BE;
+  --pink-soft: #F3DCE7;
+  --pink-pale: #FAEDF3;
+  --warm-white: #FFFCFD;
+  --ink: #40343C;
+  --muted: #897985;
+  --sage: #A8B9A1;
+
+  /* ── Surfaces ──────────────────────────────────── */
+  --app-bg: #F7E8EF;
+  --app-glow-a: #fbe3ee;
+  --app-glow-b: #f6dfea;
+  --card-bg: #FFFCFD;
+  --card-bg-soft: #FAEDF3;
+  --card-border: #F1DEE7;
+  --card-border-strong: #E4C6D5;
+  --row-divider: #f7e9f0;
+  --input-bg: #FAEDF3;
+  --input-bg-solid: #FFFCFD;
+  --sidebar-bg: #8E5473;
+  --sidebar-bg-deep: #7C4664;
+  --sidebar-active: #F6E3EC;
+  --sidebar-text: #f7e7ef;
+  --sidebar-text-muted: rgba(255, 236, 244, 0.62);
+  --topbar-bg: rgba(255, 252, 253, 0.78);
+  --overlay-bg: rgba(64, 52, 60, 0.4);
+  --scrim-bg: rgba(64, 36, 50, 0.35);
+  --skeleton-a: #f7e6ee;
+  --skeleton-b: #fcf1f6;
+  --scrollbar-thumb: #dcc0cf;
+
+  /* ── Accent tones (icons / stat cards) ─────────── */
+  --tone-mauve-bg: #F3DCE7;
+  --tone-mauve-fg: #824568;
+  --tone-lavender-bg: #efeaf5;
+  --tone-lavender-fg: #7d689c;
+  --tone-sage-bg: #e9f0e6;
+  --tone-sage-fg: #5f7d57;
+  --tone-rose-bg: #fbe4ee;
+  --tone-rose-fg: #b3597f;
+
+  /* ── Semantic ──────────────────────────────────── */
+  --success: #5F8A6E;
+  --success-bg: #E7F1EA;
+  --success-border: #c5ead4;
+  --warning: #B98337;
+  --warning-bg: #FBF0DC;
+  --danger: #B4576A;
+  --danger-bg: #FBE6EA;
+  --danger-border: #f3d2d9;
+  --info: #8C6B93;
+  --info-bg: #F0E7F2;
+
+  /* ── Chart / status colours ────────────────────── */
+  --chart-created: #A65D80;
+  --chart-resolved: #8FAA86;
+  --status-open: #8C7BA6;
+  --status-assigned: #C99B6E;
+  --status-progress: #A65D80;
+  --status-resolved: #5F8A6E;
+  --status-closed: #B7A4AD;
+
+  /* ── Elevation ─────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(130, 69, 104, 0.05);
+  --shadow-card: 0 10px 30px -18px rgba(130, 69, 104, 0.35),
+    0 2px 8px -4px rgba(130, 69, 104, 0.12);
+  --shadow-hero: 0 30px 60px -30px rgba(130, 69, 104, 0.55);
+  --shadow-float: 0 18px 40px -22px rgba(130, 69, 104, 0.45);
+
+  /* ── Radii ─────────────────────────────────────── */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+
+  --sans: "Inter", "Noto Sans Devanagari", system-ui, "Segoe UI", Roboto, sans-serif;
+  --display: "Fraunces", "Inter", Georgia, serif;
+
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--app-bg);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Dark theme — deep charcoal/plum, soft text, subtle surfaces ── */
+[data-theme="dark"] {
+  --mauve: #E29AB8;
+  --mauve-deep: #F3C2D6;
+  --blush: #B97D99;
+  --pink-soft: #3A2733;
+  --pink-pale: #2A1D26;
+  --warm-white: #211620;
+  --ink: #F2E7EE;
+  --muted: #B6A2AF;
+  --sage: #9DB694;
+
+  --app-bg: #17111A;
+  --app-glow-a: #2a1a2c;
+  --app-glow-b: #241527;
+  --card-bg: #221925;
+  --card-bg-soft: #2A1D2B;
+  --card-border: #39293A;
+  --card-border-strong: #4A3649;
+  --row-divider: #332536;
+  --input-bg: #2A1D2B;
+  --input-bg-solid: #241a27;
+  --sidebar-bg: #241527;
+  --sidebar-bg-deep: #1B0F1E;
+  --sidebar-active: #3A2733;
+  --sidebar-text: #F3E3EC;
+  --sidebar-text-muted: rgba(243, 227, 236, 0.6);
+  --topbar-bg: rgba(28, 19, 31, 0.82);
+  --overlay-bg: rgba(8, 4, 10, 0.66);
+  --scrim-bg: rgba(6, 3, 8, 0.6);
+  --skeleton-a: #2A1D2B;
+  --skeleton-b: #35243a;
+  --scrollbar-thumb: #4A3649;
+
+  --tone-mauve-bg: #3A2733;
+  --tone-mauve-fg: #F3C2D6;
+  --tone-lavender-bg: #322a44;
+  --tone-lavender-fg: #c3b2e6;
+  --tone-sage-bg: #26331f;
+  --tone-sage-fg: #b3d1a6;
+  --tone-rose-bg: #3a2233;
+  --tone-rose-fg: #f0a9c9;
+
+  --success: #86C79B;
+  --success-bg: #1f3326;
+  --success-border: #2f4d39;
+  --warning: #E2B36B;
+  --warning-bg: #33270f;
+  --danger: #F096A7;
+  --danger-bg: #3a1f27;
+  --danger-border: #572b35;
+  --info: #C6A6D2;
+  --info-bg: #2c2233;
+
+  --chart-created: #E29AB8;
+  --chart-resolved: #9DB694;
+  --status-open: #A99AC9;
+  --status-assigned: #DDB177;
+  --status-progress: #E29AB8;
+  --status-resolved: #86C79B;
+  --status-closed: #8C7A88;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 14px 34px -22px rgba(0, 0, 0, 0.85),
+    0 2px 10px -6px rgba(0, 0, 0, 0.6);
+  --shadow-hero: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  --shadow-float: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  min-width: 320px;
+  background: var(--app-bg);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* Native form controls must follow the active theme. */
+input,
+select,
+textarea {
+  color: var(--ink);
+  background-color: transparent;
+}
+
+select option {
+  background: var(--card-bg);
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 20px;
+  border: 2px solid var(--app-bg);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Shared utility helpers used across pages */
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--mauve);
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Compact theme toggle (topbar / login) */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+  background: var(--card-bg);
+  color: var(--mauve-deep);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--pink-pale);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-rise {
+  animation: rise 0.45s ease both;
+}

@@ -1,0 +1,62 @@
+.badge-priority,
+.badge-status {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.badge-priority .badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-priority.low {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.badge-priority.medium {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.badge-priority.high {
+  color: var(--status-assigned);
+  background: var(--tone-rose-bg);
+}
+
+.badge-priority.critical {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.badge-status {
+  border: 1px solid transparent;
+}
+
+.badge-status.open {
+  color: var(--status-open);
+  background: var(--tone-lavender-bg);
+}
+
+.badge-status.assigned {
+  color: var(--status-assigned);
+  background: var(--warning-bg);
+}
+
+.badge-status.in-progress {
+  color: var(--status-progress);
+  background: var(--tone-mauve-bg);
+}
+
+.badge-status.resolved {
+  color: var(--status-resolved);
+  background: var(--success-bg);
+}
+
+.badge-status.closed {
+  color: var(--status-closed);
+  background: var(--card-bg-soft);
+}
