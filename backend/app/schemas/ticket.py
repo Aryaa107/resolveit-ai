@@ -16,6 +16,7 @@ class TicketCreate(BaseModel):
 
 class TicketResponse(BaseModel):
     id: int
+    ticket_number: Optional[str] = None
     title: str
     category: str
     priority: str
@@ -46,6 +47,9 @@ class TicketDetailResponse(TicketResponse):
 
 class TicketUpdate(BaseModel):
     status: str = Field(
-        pattern="^(Open|Assigned|In Progress|Resolved|Closed)$"
+        pattern=(
+            "^(Open|Acknowledged|Assigned|In Progress|Pending User|"
+            "Pending Vendor|Escalated|Resolved|Closed|Reopened)$"
+        )
     )
     note: Optional[str] = None
